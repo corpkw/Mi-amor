@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Pantalla inicial */
+        .intro-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 100%;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            z-index: 10;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            display: inline-block;
+            animation: latido 1.2s infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.5rem;
+            margin: 15px 0;
+        }
+
+        p.subtitulo {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-abrir {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-abrir:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.5);
+        }
+
+        .btn-abrir:active {
+            transform: scale(0.95);
+        }
+
+        /* Tarjeta con imagen al costado */
+        .mensaje-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.25);
+            max-width: 820px;
+            width: 100%;
+            z-index: 10;
+            gap: 28px;
+            align-items: center;
+            animation: aparecer 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Se activa con JavaScript al abrir */
+        .mensaje-container.visible {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .foto-lateral {
+            flex: 0 0 280px;
+            height: 360px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(255, 65, 108, 0.22);
+            border: 4px solid #fff;
+        }
+
+        .foto-lateral img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .contenido-carta {
+            flex: 1;
+            text-align: left;
+        }
+
+        @keyframes aparecer {
+            0% { opacity: 0; transform: scale(0.85) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .contenido-carta h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.6rem;
+            margin-bottom: 16px;
+        }
+
+        .texto-carta {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff416c;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        /* Adaptación para celulares */
+        @media (max-width: 720px) {
+            body {
+                overflow: auto;
+            }
+
+            .mensaje-container.visible {
+                flex-direction: column;
+                padding: 24px 20px;
+                gap: 20px;
+            }
+
+            .foto-lateral {
+                flex: none;
+                width: 100%;
+                max-width: 280px;
+                height: 260px;
+            }
+
+            .contenido-carta {
+                text-align: center;
+            }
+
+            .texto-carta {
+                text-align: left;
+            }
+        }
+
+        /* Corazones flotantes de fondo */
+        .corazon-flotante {
+            position: fixed;
+            bottom: -50px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: subir linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Pantalla Inicial -->
+    <div class="intro-container" id="intro">
+        <div class="heart-icon" onclick="mostrarMensaje()">❤️</div>
+        <h1>Para mi Amoricto Pechocha</h1>
+        <button class="btn-abrir" onclick="mostrarMensaje()">Abrir sorpresa</button>
+    </div>
+
+    <!-- 2. Mensaje Oculto con Imagen al Costado -->
+    <div class="mensaje-container" id="carta">
+        <div class="foto-lateral">
+            <!-- EDITA AQUÍ LA RUTA O ENLACE DE TU IMAGEN -->
+            <img src="novia.jpeg" alt="Nuestro momento especial">
+        </div>
+
+        <div class="contenido-carta">
+            <h2>Para el amor de mi vida</h2>
+
+            <div class="texto-carta">
+                <p>Quiero desearte muchísima suerte en tu examen. Sé que has dedicado tiempo, esfuerzo y dedicación para llegar hasta aquí, y quiero que sepas que confío muchísimo en ti y en todas tus capacidades. No dejes que los nervios te hagan dudar de lo inteligente y capaz que eres.</p>
+                <br>
+                <p>Gracias por cada sonrisa, por tu apoyo y por hacerme tan feliz. Eres mi persona favorita en el mundo entero.</p>
+            </div>
+
+            <div class="firma">Con todo mi amor, Tu amorcito Kevin ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            const intro = document.getElementById('intro');
+            const carta = document.getElementById('carta');
+
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.8)';
+
+            setTimeout(() => {
+                intro.style.display = 'none';
+                carta.classList.add('visible');
+                iniciarLluviaCorazones();
+            }, 400);
+        }
+
+        function iniciarLluviaCorazones() {
+            const emojis = ['❤️', '💖', '💕', '🌹', '✨'];
+
+            setInterval(() => {
+                const corazon = document.createElement('div');
+                corazon.classList.add('corazon-flotante');
+                corazon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+                corazon.style.left = Math.random() * 100 + 'vw';
+                corazon.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+
+                document.body.appendChild(corazon);
+
+                setTimeout(() => {
+                    corazon.remove();
+                }, 6000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
